@@ -73,8 +73,10 @@
             $phone = $_REQUEST['phone'];
             $pass = $_REQUEST['pass'];
 
-            $sql = "SELECT * FROM REGISTER WHERE PHONE=$phone AND PASSWORD='$pass'";
-            $result = $conn->query($sql);
+            $stmt = $conn->prepare("SELECT * FROM REGISTER WHERE PHONE=? AND PASSWORD=?");
+            $stmt->bind_param("ss", $phone, $pass);
+            $stmt->execute();
+            $result = $stmt->get_result();
             $rowCount = mysqli_num_rows($result);
 
             if ($rowCount == 1) {
